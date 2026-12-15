@@ -1,5 +1,5 @@
 
-// 緯度・経度（福岡市）
+// 緯度・経度
 const latitude = 33.59;
 const longitude = 130.40;
 
