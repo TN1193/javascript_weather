@@ -18,7 +18,6 @@ async function fetchWeather() {
     textElem.textContent = '取得中...';
 
     try {
-        // APIからデータを取得
         const response = await fetch(apiUrl);
 
         if (!response.ok) {
@@ -27,21 +26,60 @@ async function fetchWeather() {
 
         const data = await response.json();
 
-        console.log('取得したデータ:', data);
-
-        // 現在の天気情報
         const current = data.current_weather;
         const temp = current.temperature;
         const code = current.weathercode;
 
-        // 天気情報を表示
-        iconElem.textContent = 'アイコン';
-        textElem.textContent = `天気コード: ${code}`;
+        // 天気によってアイコンを変更
+        if (code === 0) {
+            iconElem.textContent = '☀️';
+            textElem.textContent = '晴れ';
+
+        } else if (code === 1 || code === 2) {
+            iconElem.textContent = '🌤️';
+            textElem.textContent = '晴れ時々曇り';
+
+        } else if (code === 3) {
+            iconElem.textContent = '☁️';
+            textElem.textContent = '曇り';
+
+        } else if (code === 45 || code === 48) {
+            iconElem.textContent = '🌫️';
+            textElem.textContent = '霧';
+
+        } else if (code >= 51 && code <= 67) {
+            iconElem.textContent = '🌧️';
+            textElem.textContent = '雨';
+
+        } else if (code >= 71 && code <= 77) {
+            iconElem.textContent = '❄️';
+            textElem.textContent = '雪';
+
+        } else if (code >= 80 && code <= 82) {
+            iconElem.textContent = '🌧️';
+            textElem.textContent = 'にわか雨';
+
+        } else if (code === 85 || code === 86) {
+            iconElem.textContent = '🌨️';
+            textElem.textContent = '雪';
+
+        } else if (code >= 95) {
+            iconElem.textContent = '⛈️';
+            textElem.textContent = '雷雨';
+
+        } else {
+            iconElem.textContent = '？';
+            textElem.textContent = '不明';
+        }
+
+        // 気温を表示
         tempElem.textContent = `${temp}℃`;
 
     } catch (error) {
         console.log(error);
-        textElem.textContent = '天気情報を取得できませんでした';
+        iconElem.textContent = '？';
+        textElem.textContent = '取得できませんでした';
+        tempElem.textContent = '--℃';
     }
 }
 
